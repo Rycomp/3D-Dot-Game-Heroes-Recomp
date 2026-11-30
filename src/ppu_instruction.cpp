@@ -40,8 +40,7 @@ namespace dotforge::ppu
                << " (opcode " << static_cast<unsigned>(instruction.primary_opcode) << ")"
                << ": RT/RS=r" << static_cast<unsigned>(instruction.rt_or_rs)
                << ", RA=r" << static_cast<unsigned>(instruction.ra)
-               << ", RB=r" << static_cast<unsigned>(instruction.rb)
-               << ", immediate=0x"
+               << ", low16=0x"
                << std::hex << std::uppercase << std::setw(4)
                << std::setfill('0') << instruction.immediate;
         return output.str();
