@@ -1,0 +1,46 @@
+# Build output
+/build/
+/cmake-build-*/
+/out/
+/bin/
+/obj/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Compiled binaries and libraries
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# IDE settings
+.vs/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Local-only game files and research data
+/local-data/
+/game-files/
+/*.iso
+*.iso
+*.bin
+*.obb
