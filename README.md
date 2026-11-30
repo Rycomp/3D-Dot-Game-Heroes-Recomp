@@ -4,7 +4,7 @@
 
 An independent C++ research project exploring what it would take to run *3D Dot Game Heroes* natively on PC.
 
-> **Status: Early development — no playable port yet.**
+> **Status: Early development — research prototype, not a playable port.**
 
 This repository is for original research code, notes, tools, and experiments. It does not contain the original game's executable, game data, assets, firmware, encryption keys, or other proprietary files. You must provide any game files you are legally entitled to use yourself.
 
@@ -18,29 +18,38 @@ This repository is for original research code, notes, tools, and experiments. It
 
 ## Current milestone
 
-The first milestone is deliberately small: create a clean C++ application that builds with CMake. No PS3 code is executed at this stage.
+The first research prototype decodes common fields from a synthetic 32-bit Cell PPU instruction. It recognises a small set of primary opcode names and includes a unit test. It does not load or execute game code.
 
-See [ROADMAP.md](docs/ROADMAP.md) for the planned stages.
+See [docs/PPU_INSTRUCTIONS.md](docs/PPU_INSTRUCTIONS.md) for the current experiment and [docs/ROADMAP.md](docs/ROADMAP.md) for the planned stages.
 
 ## Requirements
 
 - C++17 compiler (GCC, Clang, or MSVC)
-- CMake 3.20 or newer
+- CMake 3.20 or newer (for the CMake build)
 - Git
 
 ## Build
 
-From the repository root:
+Using CMake:
 
 ```bash
 cmake -S . -B build
 cmake --build build
 ```
 
-Run the resulting executable:
+If CMake's generator is blocked by Windows device policy, compile directly with GCC from the MSYS2 UCRT64 terminal:
 
-- Windows: `build\\Debug\\dotforge.exe` or `build\\dotforge.exe`, depending on the generator.
-- Linux/macOS: `./build/dotforge`
+```bash
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/ppu_instruction.cpp -o dotforge.exe
+./dotforge.exe
+```
+
+Build and run the decoder test:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_ppu_instruction.cpp src/ppu_instruction.cpp -o dotforge_tests.exe
+./dotforge_tests.exe
+```
 
 ## Project layout
 
@@ -49,8 +58,7 @@ Run the resulting executable:
 ├── docs/             # Research notes and project documentation
 ├── include/dotforge/ # Public project headers
 ├── src/              # C++ source code
-│   └── main.cpp
-├── tests/            # Tests (to be added)
+├── tests/            # Automated tests
 ├── CMakeLists.txt
 ├── .gitignore
 ├── LICENSE
