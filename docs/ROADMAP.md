@@ -12,13 +12,14 @@ This roadmap is a research plan, not a promise that every stage is already solve
 - [ ] Add a small logging system
 - [ ] Add runtime configuration
 - [ ] Separate platform code from core code
-- [ ] Add basic automated tests
+- [x] Add a first automated decoder test
 
 ## Milestone 3 — PS3 and Cell research
-- [ ] Document the PS3 executable format at a high level
-- [ ] Study the Cell PPU architecture and relevant instruction set
+- [x] Document the PPU instruction-word fields at a high level
+- [x] Build a small synthetic PPU instruction-field decoder
+- [ ] Study the Cell PPU architecture and relevant instruction set in more depth
 - [ ] Study SPU architecture and synchronization concepts
-- [ ] Create harmless standalone instruction-decoding experiments
+- [ ] Expand instruction-specific decoding and add branch displacement tests
 
 ## Milestone 4 — Recompilation research
 - [ ] Define an intermediate representation for researched instructions
